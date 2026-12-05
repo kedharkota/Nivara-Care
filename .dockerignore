@@ -1,0 +1,10 @@
+node_modules
+.git
+.env*
+runtime
+.venv
+dist
+.wrangler
+.sites-runtime
+**/__pycache__
+**/.pytest_cache
