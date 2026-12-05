@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Patient portal – clean layout (loaded last; every rule is scoped to .patient-portal)
+   ========================================================================== */
+
+/* ---- page frame ---- */
+.patient-portal .portal-content { max-width: 1180px; }
+.patient-portal .portal-heading { margin-bottom: 20px; }
+.patient-portal .pv-heading .eyebrow, .patient-portal .portal-heading .eyebrow { display: none; }
+.patient-portal .portal-heading h1 { margin: 0 0 4px; }
+
+/* shared card */
+.ph-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.ph-label { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 650; letter-spacing: .3px; text-transform: uppercase; color: var(--secondary, var(--muted)); }
+.ph-label svg { color: var(--accent); }
+.ph-pill { font-size: 11px; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--accent); }
+
+/* ---- Home ---- */
+.ph-home { display: grid; gap: 18px; }
+.ph-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); gap: 18px; align-items: stretch; }
+.ph-next { display: grid; gap: 16px; align-content: start; }
+.ph-next header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ph-next-body { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.ph-date { width: 76px; text-align: center; padding: 10px 0; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--line); }
+.ph-date small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+.ph-date strong { display: block; font-size: 30px; line-height: 1.15; font-weight: 700; }
+.ph-date span { font-size: 12px; color: var(--secondary, var(--muted)); }
+.ph-next-info { min-width: 0; }
+.ph-next-info h3 { margin: 4px 0 2px; font-size: 20px; letter-spacing: -.3px; }
+.ph-next-info p { margin: 0; color: var(--secondary, var(--muted)); font-size: 14px; }
+.ph-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--success-ink, #16a34a); }
+.ph-next-btn { white-space: nowrap; }
+.ph-empty { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.ph-empty p { margin: 0; color: var(--secondary, var(--muted)); font-size: 14px; }
+
+.ph-actions { padding: 8px; display: grid; gap: 2px; align-content: center; }
+.ph-actions button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.ph-actions button:hover { background: var(--surface-soft); }
+.ph-actions button:hover .ph-arrow { color: var(--accent); transform: translateX(2px); }
+.ph-actions button > span:nth-child(2) { flex: 1; }
+.ph-ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--surface-soft); color: var(--accent); flex-shrink: 0; }
+.ph-arrow { color: var(--secondary, var(--muted)); transition: transform .15s; }
+
+.ph-ready { display: grid; gap: 12px; }
+.ph-ready-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ph-ready-row button { display: flex; gap: 11px; align-items: flex-start; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ph-ready-row button:hover { border-color: var(--accent); }
+.ph-ready-row strong { display: block; font-size: 14px; }
+.ph-ready-row small { display: block; font-size: 12px; color: var(--secondary, var(--muted)); margin-top: 2px; line-height: 1.5; }
+.ph-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 12px; font-weight: 700; background: var(--surface); color: var(--accent); border: 1px solid var(--line); }
+.ph-dot.done { background: var(--success-bg, #dcfce7); color: var(--success-ink, #166534); border-color: transparent; }
+
+/* clinic messages + live queue (FollowUps) inside Home */
+.ph-home .fu-wrap { display: grid; gap: 18px; margin: 0; }
+.ph-home .fu-wrap > .portal-card { margin: 0 !important; border-radius: 18px; }
+.ph-home .fu-checkins { padding: 18px 22px; display: grid; gap: 12px; }
+.ph-home .fu-checkins > .portal-card-title { padding: 0; margin: 0; }
+.ph-home .fu-checkins > .portal-card-title h2 { font-size: 16px; display: flex; align-items: center; gap: 8px; margin: 0; }
+.ph-home .fu-thread { display: grid; gap: 8px; padding: 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--line); }
+.ph-home .fu-thread.is-alert { border-color: #ef444466; }
+.ph-home .fu-msg { max-width: 85%; padding: 9px 13px; border-radius: 14px; font-size: 14px; line-height: 1.55; background: var(--surface); justify-self: start; }
+.ph-home .fu-msg.user { justify-self: end; background: var(--accent); color: var(--accent-ink, #fff); }
+.ph-home .fu-msg.doctor { border-left: 3px solid var(--accent); }
+.ph-home .fu-input { margin-top: 4px; }
+.fu-older > summary { cursor: pointer; font-size: 13px; color: var(--accent); padding: 4px 2px; }
+.fu-older[open] { display: grid; gap: 10px; }
+
+/* ---- Appointments: chat on the left, your visits on the right ---- */
+.pp-appts { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.pp-book { min-width: 0; }
+.pp-book > * { margin: 0 !important; }
+.pp-appts > .pa-visits { margin: 0 !important; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 18px; border-radius: 18px; }
+.pp-appts > .pa-visits .pa-visit-list { display: grid !important; grid-template-columns: 1fr !important; gap: 10px; }
+.pp-appts > .pa-visits .pa-tabs { flex-wrap: wrap; }
+.patient-portal .kc-chat-log, .patient-portal .kc-log { min-height: 260px; }
+
+/* ---- My health: content uses the full width under the tabs ---- */
+.patient-portal .mh-workspace > :not(nav) { width: 100%; max-width: none; margin-left: 0; margin-right: 0; }
+
+/* ---- Profile: details as a tidy two-column grid ---- */
+.patient-portal .portal-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.patient-portal .portal-details > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); min-width: 0; }
+.patient-portal .portal-details dt { font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: var(--secondary, var(--muted)); }
+.patient-portal .portal-details dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.patient-portal .portal-details > div:last-child { grid-column: 1 / -1; }
+.patient-portal .portal-columns { align-items: start; }
+
+/* ---- Help ---- */
+.patient-portal .portal-note { margin-top: 10px; }
+
+/* ---- smaller screens ---- */
+@media (max-width: 1150px) {
+  .pp-appts { grid-template-columns: 1fr; }
+  .pp-appts > .pa-visits { position: static; max-height: none; order: -1; }
+  .pp-appts > .pa-visits .pa-visit-list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; }
+}
+@media (max-width: 900px) {
+  .ph-top { grid-template-columns: 1fr; }
+  .ph-ready-row { grid-template-columns: 1fr; }
+  .patient-portal .portal-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ph-next-body { grid-template-columns: auto minmax(0, 1fr); }
+  .ph-next-btn { grid-column: 1 / -1; justify-content: center; }
+  .patient-portal .portal-details { grid-template-columns: 1fr; }
+}
+
+/* My health: chat fills the width, overview on the right */
+.patient-portal .mh-assistant-layout { grid-template-columns: minmax(0, 1fr) 300px !important; justify-content: stretch !important; width: 100%; }
+.patient-portal .mh-assistant-layout > * { width: auto !important; max-width: none !important; }
+@media (max-width: 1000px) { .patient-portal .mh-assistant-layout { grid-template-columns: 1fr !important; } }
+
+/* keep the footer at the bottom on short pages */
+.patient-portal .portal-workspace { min-height: calc(100vh - 170px); }
+
+/* Home: second visit line */
+.ph-then { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--secondary, var(--muted)); }
+.ph-then strong { color: var(--ink); font-weight: 600; }
+
+/* Help */
+.hp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.hp-card { display: grid; gap: 14px; align-content: start; }
+.hp-card h2 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 9px; }
+.hp-card h2 svg { color: var(--accent); }
+.hp-hours { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--line); font-size: 14px; }
+.hp-hours svg { color: var(--accent); flex-shrink: 0; }
+.hp-links { display: grid; gap: 8px; }
+.hp-links button { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.hp-links button:hover { border-color: var(--accent); }
+.hp-links button span { flex: 1; }
+.hp-card textarea { width: 100%; min-height: 96px; resize: vertical; }
+.hp-card p { margin: 0; color: var(--secondary, var(--muted)); font-size: 13px; line-height: 1.6; }
+.hp-requests { display: grid; gap: 8px; }
+.hp-requests article { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--line); }
+.hp-requests p { color: var(--ink); grid-column: 1; }
+.hp-requests small { color: var(--secondary, var(--muted)); font-size: 11px; grid-column: 1; }
+.hp-requests .badge { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+@media (max-width: 900px) { .hp-grid { grid-template-columns: 1fr; } }
+
+/* Live queue card: who it is for + check-in status */
+.patient-portal .fu-q-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.patient-portal .fu-q-head > div { flex: 1; min-width: 0; }
+.fu-status { font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--secondary, var(--muted)); border: 1px solid var(--line); white-space: nowrap; }
+.fu-status.in { background: var(--success-bg, #dcfce7); color: var(--success-ink, #166534); border-color: transparent; }
+.patient-portal .portal-content > .fu-wrap { margin-bottom: 18px; display: grid; gap: 12px; }
