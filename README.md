@@ -22,11 +22,11 @@ I built the interfaces, backend workflows and provider integrations. Gemini and 
 
 ## Watch the working application
 
-[![Watch the NIVARA CARE working walkthrough](docs/assets/working-video-poster.jpg)](docs/media/NIVARA-CARE-Working-Walkthrough.mp4)
+[![Watch the NIVARA CARE working walkthrough](docs/assets/working-video-poster.jpg)](https://kedharkota.github.io/Nivara-Care/)
 
-**[Open the 3:30 working video](docs/media/NIVARA-CARE-Working-Walkthrough.mp4)** · [Chapters and recording coverage](docs/WORKING-DEMO.md)
+**[Watch the 3:30 working video online](https://kedharkota.github.io/Nivara-Care/)** · [Chapters and recording coverage](docs/WORKING-DEMO.md)
 
-The poster links to the actual MP4 included in this repository. GitHub may offer a download instead of an embedded player.
+Watch the video directly in your browser�no download or sign-in required. The public watch page includes playback controls, fullscreen and chapter shortcuts.
 
 The recording shows patient booking, a generated consultation draft, human edits and approval, a contextual copilot response, fictional report extraction and approved results, follow-up creation, and patient-side queue updates. It includes observed AI-busy fallbacks.
 
