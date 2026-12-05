@@ -1,6 +1,6 @@
 # Working demonstration
 
-[Download the captioned MP4](media/NIVARA-CARE-Working-Walkthrough.mp4).
+[Watch online without downloading](https://kedharkota.github.io/Nivara-Care/) · [Optional MP4 download](media/NIVARA-CARE-Working-Walkthrough.mp4).
 
 Created by **Kota Kedhar Nadh**. Recorded across 4-5 December 2026 with fictional demonstration records. The source browser capture updates at about 2 fps; the export adds captions, chapter cards, shortened waits and reading holds. Several fictional visits are used.
 
